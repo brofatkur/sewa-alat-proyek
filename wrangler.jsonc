@@ -7,13 +7,7 @@
     {
       "binding": "DB",
       "database_name": "sewa-alat-proyek-db",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
-    }
-  ],
-  "r2_buckets": [
-    {
-      "binding": "MEDIA",
-      "bucket_name": "sewa-alat-proyek-media"
+      "database_id": "71438f90-7f09-4815-ae4b-9837379c0a0c"
     }
   ]
 }
