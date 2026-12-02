@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dashboard CMS Artikel | SewaPro Bali</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #ffb800;
+    --yellow-d: #e09e00;
+    --dark: #141414;
+    --dark-2: #1f1f1f;
+    --text: #222;
+    --muted: #5f6368;
+    --line: #e6e2da;
+    --bg: #faf8f4;
+    --wa: #25d366;
+    --wa-d: #1da851;
+    --red: #b3261e;
+    --radius: 14px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55;
+  }
+  a { color: inherit; }
+  button, input, select, textarea { font: inherit; }
+
+  .topbar {
+    background: var(--dark); color: #fff;
+    padding: 12px 20px; border-bottom: 3px solid var(--yellow);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.05rem; }
+  .brand em { font-style: normal; color: var(--yellow); }
+  .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .user-pill {
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+    padding: 6px 12px; border-radius: 999px; font-size: .82rem; font-weight: 700; color: #fff;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 10px 16px; border-radius: 10px; border: 1px solid transparent;
+    font-weight: 700; font-size: .88rem; cursor: pointer; text-decoration: none;
+  }
+  .btn:disabled { opacity: .6; cursor: not-allowed; }
+  .btn--primary { background: var(--yellow); color: var(--dark); }
+  .btn--primary:hover { background: var(--yellow-d); }
+  .btn--wa { background: var(--wa); color: #fff; }
+  .btn--wa:hover { background: var(--wa-d); }
+  .btn--dark { background: var(--dark); color: #fff; }
+  .btn--outline { background: #fff; border-color: var(--line); color: var(--text); }
+  .btn--outline:hover { border-color: var(--dark); }
+  .btn--danger { background: #fdecea; color: var(--red); border-color: #f4c7c3; }
+  .btn--sm { padding: 7px 11px; font-size: .8rem; border-radius: 8px; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 18px 48px; }
+
+  /* Login Card */
+  .login-wrap {
+    min-height: calc(100vh - 68px); display: grid; place-items: center; padding: 24px 16px;
+  }
+  .login-card {
+    width: min(100%, 420px); background: #fff; border: 1px solid var(--line);
+    border-radius: 20px; padding: 28px; box-shadow: 0 18px 44px rgba(20,20,20,.08);
+  }
+  .login-card h1 { margin: 0 0 6px; font-size: 1.45rem; }
+  .login-card p.sub { margin: 0 0 20px; font-size: .9rem; color: var(--muted); }
+  .field { display: grid; gap: 6px; margin-bottom: 14px; }
+  .field label { font-size: .84rem; font-weight: 700; color: var(--dark); }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 11px 13px; border: 1.5px solid var(--line);
+    border-radius: 10px; background: #fcfcfb; color: var(--text);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-color: var(--yellow); box-shadow: 0 0 0 3px rgba(255,184,0,.22);
+  }
+  .alert {
+    padding: 11px 14px; border-radius: 10px; font-size: .86rem; font-weight: 600; margin-bottom: 16px;
+  }
+  .alert--err { background: #fdecea; color: var(--red); border: 1px solid #f4c7c3; }
+  .alert--ok { background: #eaf7ef; color: #167a3c; border: 1px solid #bfe6ce; }
+  .alert--warn { background: #fff8e1; color: #7a5700; border: 1px solid #f2d572; }
+
+  /* Dashboard Layout */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .stat {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px;
+  }
+  .stat small { display: block; font-size: .75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .stat b { font-size: 1.5rem; font-weight: 800; color: var(--dark); }
+
+  .grid-main { display: grid; gap: 22px; align-items: start; }
+  @media (min-width: 980px) {
+    .grid-main { grid-template-columns: 370px minmax(0, 1fr); }
+  }
+
+  .panel {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px;
+    box-shadow: 0 2px 12px rgba(20,20,20,.03);
+  }
+  .panel-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+  }
+  .panel-head h2 { margin: 0; font-size: 1.08rem; }
+
+  .art-list { display: grid; gap: 10px; max-height: 70vh; overflow-y: auto; }
+  .art-item {
+    border: 1.5px solid var(--line); border-radius: 12px; padding: 12px;
+    background: var(--bg); cursor: pointer; transition: border-color .15s;
+  }
+  .art-item.active { border-color: var(--yellow); background: #fff8e1; }
+  .art-item h3 { margin: 4px 0 4px; font-size: .92rem; line-height: 1.35; }
+  .art-item small { display: block; font-size: .76rem; color: var(--muted); word-break: break-all; }
+  .badge {
+    display: inline-block; font-size: .68rem; font-weight: 800; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px;
+  }
+  .badge--pub { background: #eaf7ef; color: #167a3c; }
+  .badge--draft { background: #eef0f5; color: #555; }
+  .art-item-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+
+  .row-2 { display: grid; gap: 12px; align-items: start; }
+  @media (min-width: 680px) { .row-2 { grid-template-columns: 1fr 1fr; } }
+
+  .slug-preview { font-size: .78rem; color: var(--muted); font-weight: 600; }
+  .slug-preview code { color: var(--dark); background: #f2efe8; padding: 2px 6px; border-radius: 5px; }
+
+  .upload-box {
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    padding: 12px; border: 1.5px dashed var(--line); border-radius: 12px; background: var(--bg);
+  }
+  .upload-thumb { width: 64px; height: 48px; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); background: #eee; }
+
+  .toolbar {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+  }
+  .editor-area {
+    min-height: 320px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88rem; line-height: 1.6;
+  }
+  .preview-box {
+    border: 1px solid var(--line); border-radius: 12px; padding: 18px; background: #fff;
+    min-height: 320px; max-height: 520px; overflow-y: auto;
+  }
+  .preview-box h2 { border-left: 4px solid var(--yellow); padding-left: 12px; font-size: 1.25rem; }
+  .preview-box .article-cta { margin: 16px 0; padding: 16px; border-radius: 12px; background: #fff8e1; border: 2px solid var(--yellow); }
+  .preview-box .article-cta--dark { background: var(--dark); color: #fff; border-color: var(--dark); }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="/" class="brand">
+    <span>Sewa<em>Pro</em></span>
+    <span style="font-weight:600;color:#bbb;font-size:.86rem">· CMS Artikel</span>
+  </a>
+  <div class="top-actions">
+    <a class="btn btn--outline btn--sm" href="/artikel" target="_blank" rel="noopener">Lihat Daftar Artikel</a>
+    <span class="user-pill hidden" id="userPill"></span>
+    <button type="button" class="btn btn--primary btn--sm hidden" id="btnLogout">Keluar</button>
+  </div>
+</header>
+
+<!-- LOGIN VIEW -->
+<section class="login-wrap" id="loginView">
+  <form class="login-card" id="loginForm">
+    <h1>Login Dashboard Artikel</h1>
+    <p class="sub">Masuk dengan username dan password admin untuk membuat, mengubah, atau menerbitkan artikel SEO <b>persewaanalatproyek.com</b>.</p>
+    <div id="loginMsg"></div>
+    <div class="field">
+      <label for="inUser">Username</label>
+      <input id="inUser" name="username" type="text" autocomplete="username" placeholder="Contoh: pakedi" required>
+    </div>
+    <div class="field">
+      <label for="inPass">Password</label>
+      <input id="inPass" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password admin" required>
+    </div>
+    <button type="submit" class="btn btn--primary" style="width:100%" id="btnLogin">Masuk ke Dashboard</button>
+  </form>
+</section>
+
+<!-- DASHBOARD VIEW -->
+<main class="wrap hidden" id="dashView">
+  <div id="dashAlert"></div>
+
+  <div class="stats">
+    <div class="stat"><small>Total Artikel</small><b id="stTotal">0</b></div>
+    <div class="stat"><small>Sudah Terbit (Live)</small><b id="stPub">0</b></div>
+    <div class="stat"><small>Draf</small><b id="stDraft">0</b></div>
+    <div class="stat"><small>Penyimpanan Cloudflare</small><b id="stInfra" style="font-size:1rem;line-height:2">—</b></div>
+  </div>
+
+  <div class="grid-main">
+    <!-- LIST -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Daftar Artikel</h2>
+        <button type="button" class="btn btn--primary btn--sm" id="btnNew">+ Artikel Baru</button>
+      </div>
+      <div class="art-list" id="artList"></div>
+    </section>
+
+    <!-- EDITOR -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2 id="editorHeading">Buat Artikel Baru</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn--outline btn--sm" id="btnTogglePreview">Pratinjau</button>
+          <a class="btn btn--outline btn--sm hidden" id="btnOpenLive" href="#" target="_blank" rel="noopener">Buka Live ↗</a>
+        </div>
+      </div>
+
+      <form id="artForm">
+        <input type="hidden" id="fId">
+        <div class="field">
+          <label for="fTitle">Judul Artikel (H1 &amp; Judul SEO)</label>
+          <input id="fTitle" type="text" placeholder="Contoh: Panduan Memilih Molen Beton untuk Proyek Rumah & Villa di Bali" required>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="fSlug">URL Artikel (Langsung /slug)</label>
+            <input id="fSlug" type="text" placeholder="otomatis-dari-judul" required>
+            <span class="slug-preview">Tayang di: <code id="slugPreview">https://persewaanalatproyek.com/</code></span>
+          </div>
+          <div class="field">
+            <label for="fCategory">Kategori</label>
+            <input id="fCategory" type="text" value="Panduan Alat Proyek" placeholder="Panduan Alat Proyek">
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="fAuthorName">Nama Penulis</label>
+            <input id="fAuthorName" type="text" value="Pak Edi">
+          </div>
+          <div class="field">
+            <label for="fAuthorRole">Jabatan / Keahlian Penulis</label>
+            <input id="fAuthorRole" type="text" value="Founder SewaPro Bali">
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="fStatus">Status</label>
+            <select id="fStatus">
+              <option value="published">Published (Tayang di Web)</option>
+              <option value="draft">Draft (Disimpan Saja)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fDate">Tanggal Terbit</label>
+            <input id="fDate" type="date">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Gambar Sampul (Upload ke Cloudflare R2 atau Pilih Foto Alat)</label>
+          <div class="upload-box">
+            <img id="coverThumb" class="upload-thumb" src="/img/jack-hammer.webp" alt="Preview sampul">
+            <div style="flex:1 1 220px;display:grid;gap:6px">
+              <input id="fCoverUrl" type="text" value="/img/jack-hammer.webp" placeholder="/media/... atau /img/...">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none">
+                <button type="button" class="btn btn--outline btn--sm" id="btnUploadCover">Upload Gambar ke R2</button>
+                <select id="presetImg" style="padding:6px 10px;border-radius:8px;border:1px solid var(--line);font-size:.8rem">
+                  <option value="">— Pilih aset /img/ cepat —</option>
+                  <option value="/img/jack-hammer.webp">Jack Hammer</option>
+                  <option value="/img/stamper-kodok.webp">Stamper Kodok</option>
+                  <option value="/img/stamper-kuda.webp">Stamper Kuda</option>
+                  <option value="/img/molen-beton.webp">Molen Beton</option>
+                  <option value="/img/trowel-beton.webp">Trowel Beton</option>
+                  <option value="/img/cutter-beton.webp">Cutter Beton</option>
+                  <option value="/img/vibrator-cor.webp">Vibrator Cor</option>
+                  <option value="/img/kompresor-angin.webp">Kompresor Angin</option>
+                  <option value="/img/travo-las.webp">Travo Las</option>
+                  <option value="/img/hero.webp">Hero Proyek</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fCoverAlt">Alt Text Gambar Sampul (SEO)</label>
+          <input id="fCoverAlt" type="text" placeholder="Deskripsi singkat gambar sampul untuk Google">
+        </div>
+
+        <div class="field">
+          <label for="fExcerpt">Ringkasan Pembuka (Excerpt)</label>
+          <textarea id="fExcerpt" rows="2" placeholder="1–2 kalimat ringkasan artikel untuk pembaca dan kartu daftar artikel"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="fMeta">Meta Description SEO (<span id="metaCount">0</span>/160 karakter)</label>
+          <textarea id="fMeta" rows="2" placeholder="Deskripsi singkat 120–160 karakter yang tampil di hasil pencarian Google"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="fContent">Isi Artikel (Edukasi &amp; Soft-Selling)</label>
+          <div class="toolbar">
+            <button type="button" class="btn btn--outline btn--sm" data-insert="h2">+ Subjudul H2</button>
+            <button type="button" class="btn btn--outline btn--sm" data-insert="p">+ Paragraf</button>
+            <button type="button" class="btn btn--outline btn--sm" data-insert="ul">+ Daftar Poin</button>
+            <button type="button" class="btn btn--wa btn--sm" data-insert="cta">+ Sisip Kotak CTA WA</button>
+            <button type="button" class="btn btn--outline btn--sm" id="btnUploadInline">+ Sisip Gambar R2</button>
+            <input id="fileInlineInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none">
+          </div>
+          <textarea id="fContent" class="editor-area" required placeholder="Tulis isi artikel HTML di sini atau gunakan tombol sisip di atas..."></textarea>
+          <div id="previewBox" class="preview-box hidden"></div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end">
+          <button type="submit" class="btn btn--primary" id="btnSave">Simpan Artikel</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  let articles = [];
+  let slugEdited = false;
+
+  const slugify = (v) => String(v || '').toLowerCase().trim()
+    .replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+
+  function showAlert(el, msg, type = 'ok') {
+    el.innerHTML = msg ? `<div class="alert alert--${type}">${msg}</div>` : '';
+  }
+
+  function updateSlugPreview() {
+    $('slugPreview').textContent = `https://persewaanalatproyek.com/${$('fSlug').value || '...'}`;
+  }
+
+  function updateMetaCount() {
+    $('metaCount').textContent = $('fMeta').value.length;
+  }
+
+  function resetEditor() {
+    $('fId').value = '';
+    $('fTitle').value = '';
+    $('fSlug').value = '';
+    slugEdited = false;
+    $('fCategory').value = 'Panduan Alat Proyek';
+    $('fAuthorName').value = 'Pak Edi';
+    $('fAuthorRole').value = 'Founder SewaPro Bali';
+    $('fStatus').value = 'published';
+    $('fDate').value = new Date().toISOString().slice(0, 10);
+    $('fCoverUrl').value = '/img/jack-hammer.webp';
+    $('coverThumb').src = '/img/jack-hammer.webp';
+    $('fCoverAlt').value = '';
+    $('fExcerpt').value = '';
+    $('fMeta').value = '';
+    $('fContent').value = `<p>Tulis pembuka edukasi lapangan di sini...</p>\n\n<h2>1. Poin Pembahasan Utama</h2>\n<p>Jelaskan tips praktis untuk kontraktor dan pemilik proyek di Bali.</p>\n\n<div class="article-cta">\n  <div class="article-cta__copy">\n    <span class="article-cta__badge">Konsultasi Gratis</span>\n    <h3>Butuh Cek Stok Alat Proyek Siap Antar di Bali?</h3>\n    <p>Chat WhatsApp tim Pak Edi sekarang untuk cek ketersediaan unit &amp; jadwal kirim.</p>\n  </div>\n  <a class="btn btn--wa" href="https://wa.me/628113892881?text=Halo%20SewaPro%20Bali%2C%20saya%20mau%20konsultasi%20sewa%20alat%20proyek." target="_blank" rel="noopener">Chat WA 0811-3892-881</a>\n</div>`;
+    $('editorHeading').textContent = 'Buat Artikel Baru';
+    $('btnOpenLive').classList.add('hidden');
+    updateSlugPreview();
+    updateMetaCount();
+    renderList();
+  }
+
+  function loadToEditor(a) {
+    $('fId').value = a.id;
+    $('fTitle').value = a.title || '';
+    $('fSlug').value = a.slug || '';
+    slugEdited = true;
+    $('fCategory').value = a.category || 'Panduan Alat Proyek';
+    $('fAuthorName').value = a.author_name || 'Pak Edi';
+    $('fAuthorRole').value = a.author_role || 'Founder SewaPro Bali';
+    $('fStatus').value = a.status || 'published';
+    $('fDate').value = (a.published_at || '').slice(0, 10) || new Date().toISOString().slice(0, 10);
+    $('fCoverUrl').value = a.cover_url || '/img/jack-hammer.webp';
+    $('coverThumb').src = a.cover_url || '/img/jack-hammer.webp';
+    $('fCoverAlt').value = a.cover_alt || '';
+    $('fExcerpt').value = a.excerpt || '';
+    $('fMeta').value = a.meta_description || '';
+    $('fContent').value = a.content_html || '';
+    $('editorHeading').textContent = `Edit Artikel #${a.id}`;
+    if (a.slug && a.status === 'published') {
+      $('btnOpenLive').href = `/${a.slug}`;
+      $('btnOpenLive').classList.remove('hidden');
+    } else {
+      $('btnOpenLive').classList.add('hidden');
+    }
+    updateSlugPreview();
+    updateMetaCount();
+    renderList();
+  }
+
+  function renderList() {
+    const activeId = Number($('fId').value || 0);
+    $('stTotal').textContent = articles.length;
+    $('stPub').textContent = articles.filter((a) => a.status === 'published').length;
+    $('stDraft').textContent = articles.filter((a) => a.status !== 'published').length;
+
+    $('artList').innerHTML = articles.length
+      ? articles.map((a) => `
+        <div class="art-item ${a.id === activeId ? 'active' : ''}" data-id="${a.id}">
+          <span class="badge ${a.status === 'published' ? 'badge--pub' : 'badge--draft'}">${a.status === 'published' ? 'Published' : 'Draft'}</span>
+          <h3>${a.title.replace(/</g, '&lt;')}</h3>
+          <small>/${a.slug} · ${a.published_at || ''}</small>
+          <div class="art-item-actions">
+            <button type="button" class="btn btn--outline btn--sm" data-act="edit" data-id="${a.id}">Edit</button>
+            <a class="btn btn--outline btn--sm" href="/${encodeURIComponent(a.slug)}" target="_blank" rel="noopener">Lihat ↗</a>
+            <button type="button" class="btn btn--danger btn--sm" data-act="del" data-id="${a.id}">Hapus</button>
+          </div>
+        </div>`).join('')
+      : '<p style="font-size:.9rem;color:var(--muted)">Belum ada artikel.</p>';
+  }
+
+  async function fetchArticles() {
+    const res = await fetch('/api/admin/articles');
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Gagal memuat artikel');
+    articles = data.articles || [];
+    if (!data.d1Connected) {
+      showAlert($('dashAlert'), 'Mode pratinjau: Binding database <b>Cloudflare D1 (DB)</b> belum terhubung, sehingga contoh artikel tampil dari fallback dan penyimpanan baru butuh D1 aktif.', 'warn');
+    }
+    renderList();
+    if (!$('fId').value && articles.length) loadToEditor(articles[0]);
+  }
+
+  async function checkSession() {
+    const res = await fetch('/api/admin/me');
+    const data = await res.json();
+    if (res.ok && data.authenticated) {
+      $('loginView').classList.add('hidden');
+      $('dashView').classList.remove('hidden');
+      $('userPill').textContent = `Admin: ${data.username}`;
+      $('userPill').classList.remove('hidden');
+      $('btnLogout').classList.remove('hidden');
+      $('stInfra').textContent = `D1 ${data.storage?.d1 ? '✓' : '—'} · R2 ${data.storage?.r2 ? '✓' : '—'}`;
+      await fetchArticles();
+    } else {
+      $('loginView').classList.remove('hidden');
+      $('dashView').classList.add('hidden');
+      $('userPill').classList.add('hidden');
+      $('btnLogout').classList.add('hidden');
+      if (res.status === 503) showAlert($('loginMsg'), data.error, 'warn');
+    }
+  }
+
+  $('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    showAlert($('loginMsg'), '');
+    $('btnLogin').disabled = true;
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: $('inUser').value, password: $('inPass').value }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showAlert($('loginMsg'), data.error || 'Login gagal.', 'err');
+      } else {
+        $('inPass').value = '';
+        await checkSession();
+      }
+    } catch {
+      showAlert($('loginMsg'), 'Koneksi gagal. Coba lagi.', 'err');
+    } finally {
+      $('btnLogin').disabled = false;
+    }
+  });
+
+  $('btnLogout').addEventListener('click', async () => {
+    await fetch('/api/admin/logout', { method: 'POST' });
+    await checkSession();
+  });
+
+  $('fTitle').addEventListener('input', () => {
+    if (!slugEdited) {
+      $('fSlug').value = slugify($('fTitle').value);
+      updateSlugPreview();
+    }
+  });
+  $('fSlug').addEventListener('input', () => {
+    slugEdited = true;
+    $('fSlug').value = slugify($('fSlug').value);
+    updateSlugPreview();
+  });
+  $('fMeta').addEventListener('input', updateMetaCount);
+  $('fCoverUrl').addEventListener('input', () => { $('coverThumb').src = $('fCoverUrl').value || '/img/jack-hammer.webp'; });
+  $('presetImg').addEventListener('change', (e) => {
+    if (!e.target.value) return;
+    $('fCoverUrl').value = e.target.value;
+    $('coverThumb').src = e.target.value;
+    e.target.value = '';
+  });
+
+  $('btnNew').addEventListener('click', resetEditor);
+
+  $('artList').addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-act]');
+    const item = e.target.closest('.art-item');
+    if (btn) {
+      e.stopPropagation();
+      const id = Number(btn.dataset.id);
+      const found = articles.find((x) => x.id === id);
+      if (btn.dataset.act === 'edit' && found) return loadToEditor(found);
+      if (btn.dataset.act === 'del' && found) {
+        if (!confirm(`Hapus artikel "${found.title}"?`)) return;
+        const res = await fetch(`/api/admin/articles/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (!res.ok) return showAlert($('dashAlert'), data.error || 'Gagal menghapus.', 'err');
+        showAlert($('dashAlert'), 'Artikel berhasil dihapus.', 'ok');
+        if (Number($('fId').value) === id) resetEditor();
+        await fetchArticles();
+      }
+      return;
+    }
+    if (item) {
+      const found = articles.find((x) => x.id === Number(item.dataset.id));
+      if (found) loadToEditor(found);
+    }
+  });
+
+  async function uploadToR2(file) {
+    const fd = new FormData();
+    fd.append('file', file);
+    const res = await fetch('/api/admin/upload', { method: 'POST', body: fd });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Upload gagal');
+    return data.url;
+  }
+
+  $('btnUploadCover').addEventListener('click', () => $('fileInput').click());
+  $('fileInput').addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      showAlert($('dashAlert'), 'Mengunggah gambar sampul ke Cloudflare R2...', 'warn');
+      const url = await uploadToR2(file);
+      $('fCoverUrl').value = url;
+      $('coverThumb').src = url;
+      showAlert($('dashAlert'), `Gambar berhasil diunggah: <code>${url}</code>`, 'ok');
+    } catch (err) {
+      showAlert($('dashAlert'), err.message, 'err');
+    } finally {
+      e.target.value = '';
+    }
+  });
+
+  $('btnUploadInline').addEventListener('click', () => $('fileInlineInput').click());
+  $('fileInlineInput').addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      showAlert($('dashAlert'), 'Mengunggah gambar artikel ke Cloudflare R2...', 'warn');
+      const url = await uploadToR2(file);
+      insertSnippet(`\n<figure class="post-figure">\n  <img src="${url}" alt="Dokumentasi alat proyek SewaPro Bali" loading="lazy" />\n  <figcaption>Tulis keterangan gambar di sini.</figcaption>\n</figure>\n`);
+      showAlert($('dashAlert'), `Gambar berhasil disisipkan dari R2: <code>${url}</code>`, 'ok');
+    } catch (err) {
+      showAlert($('dashAlert'), err.message, 'err');
+    } finally {
+      e.target.value = '';
+    }
+  });
+
+  function insertSnippet(snippet) {
+    const ta = $('fContent');
+    const start = ta.selectionStart ?? ta.value.length;
+    const end = ta.selectionEnd ?? ta.value.length;
+    ta.value = ta.value.slice(0, start) + snippet + ta.value.slice(end);
+    ta.focus();
+  }
+
+  const SNIPPETS = {
+    h2: '\n<h2>Judul Bagian Baru</h2>\n',
+    p: '\n<p>Tulis penjelasan edukatif di sini...</p>\n',
+    ul: '\n<ul>\n  <li><strong>Poin 1:</strong> Penjelasan singkat.</li>\n  <li><strong>Poin 2:</strong> Penjelasan singkat.</li>\n</ul>\n',
+    cta: '\n<div class="article-cta">\n  <div class="article-cta__copy">\n    <span class="article-cta__badge">Konsultasi Gratis</span>\n    <h3>Butuh Cek Stok Alat Proyek Siap Antar di Bali?</h3>\n    <p>Kirim kebutuhan alat &amp; lokasi proyek Anda lewat WhatsApp, admin langsung bantu cek unit ready.</p>\n  </div>\n  <a class="btn btn--wa" href="https://wa.me/628113892881?text=Halo%20SewaPro%20Bali%2C%20saya%20mau%20konsultasi%20sewa%20alat%20proyek." target="_blank" rel="noopener">Tanya Unit via WA</a>\n</div>\n',
+  };
+
+  document.querySelectorAll('[data-insert]').forEach((btn) => {
+    btn.addEventListener('click', () => insertSnippet(SNIPPETS[btn.dataset.insert] || ''));
+  });
+
+  $('btnTogglePreview').addEventListener('click', () => {
+    const show = $('previewBox').classList.toggle('hidden');
+    $('fContent').classList.toggle('hidden', !show);
+    if (!show) {
+      $('previewBox').innerHTML = $('fContent').value;
+      $('btnTogglePreview').textContent = 'Kembali ke Editor';
+    } else {
+      $('btnTogglePreview').textContent = 'Pratinjau';
+    }
+  });
+
+  $('artForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = $('fId').value;
+    $('btnSave').disabled = true;
+    const payload = {
+      title: $('fTitle').value,
+      slug: $('fSlug').value,
+      category: $('fCategory').value,
+      author_name: $('fAuthorName').value,
+      author_role: $('fAuthorRole').value,
+      status: $('fStatus').value,
+      published_at: $('fDate').value,
+      cover_url: $('fCoverUrl').value,
+      cover_alt: $('fCoverAlt').value,
+      excerpt: $('fExcerpt').value,
+      meta_description: $('fMeta').value,
+      content_html: $('fContent').value,
+    };
+
+    try {
+      const res = await fetch(id ? `/api/admin/articles/${id}` : '/api/admin/articles', {
+        method: id ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showAlert($('dashAlert'), data.error || 'Gagal menyimpan artikel.', 'err');
+      } else {
+        showAlert($('dashAlert'), `Artikel tersimpan! URL: <a href="/${data.slug}" target="_blank" rel="noopener"><b>/${data.slug}</b></a>`, 'ok');
+        await fetchArticles();
+        const saved = articles.find((x) => x.slug === data.slug);
+        if (saved) loadToEditor(saved);
+      }
+    } catch {
+      showAlert($('dashAlert'), 'Gagal terhubung ke server.', 'err');
+    } finally {
+      $('btnSave').disabled = false;
+    }
+  });
+
+  checkSession();
+})();
+</script>
+</body>
+</html>

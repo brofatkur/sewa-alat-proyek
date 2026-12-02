@@ -85,4 +85,25 @@
 
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
+
+  var homeArticles = document.getElementById('home-articles');
+  if (homeArticles) {
+    fetch('/api/articles').then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+      if (!data || !data.articles || !data.articles.length) return;
+      var esc = function (s) { return String(s || '').replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); };
+      homeArticles.innerHTML = data.articles.slice(0, 3).map(function (a) {
+        var url = '/' + encodeURIComponent(a.slug);
+        var cover = esc(a.cover_url || '/img/jack-hammer.webp');
+        return '<article class="blog-card">' +
+          '<a href="' + url + '" class="blog-card__img"><img src="' + cover + '" alt="' + esc(a.cover_alt || a.title) + '" loading="lazy"></a>' +
+          '<div class="blog-card__body">' +
+          '<small>' + esc(a.category || 'Panduan') + ' · ' + esc(a.author_name || 'Pak Edi') + '</small>' +
+          '<h3><a href="' + url + '">' + esc(a.title) + '</a></h3>' +
+          '<p>' + esc(a.excerpt || '') + '</p>' +
+          '<a class="blog-card__more" href="' + url + '">Baca Artikel →</a>' +
+          '</div></article>';
+      }).join('');
+    }).catch(function () {});
+  }
+
 })();

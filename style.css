@@ -312,3 +312,26 @@ p { margin: 0 0 1em; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+
+/* Artikel Preview di Beranda */
+.blog-preview { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.blog-preview__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.blog-preview__head h2 { margin-bottom: 0; }
+.blog-preview__grid { display: grid; gap: 18px; }
+.blog-card {
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.blog-card__img { aspect-ratio: 16 / 9; background: #eee; overflow: hidden; }
+.blog-card__img img { width: 100%; height: 100%; object-fit: cover; }
+.blog-card__body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+.blog-card__body small { font-size: .78rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.blog-card__body h3 { font-size: 1.08rem; margin-bottom: 8px; }
+.blog-card__body h3 a { text-decoration: none; }
+.blog-card__body h3 a:hover { color: var(--yellow-d); }
+.blog-card__body p { font-size: .9rem; color: var(--muted); margin-bottom: 14px; }
+.blog-card__more { margin-top: auto; font-weight: 800; font-size: .9rem; color: var(--dark); text-decoration: none; }
+.blog-card__more:hover { color: var(--yellow-d); }
+@media (min-width: 680px) { .blog-preview__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .blog-preview__grid { grid-template-columns: repeat(3, 1fr); } }

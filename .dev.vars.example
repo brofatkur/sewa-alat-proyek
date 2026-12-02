@@ -1,0 +1,3 @@
+ADMIN_USERNAME=pakedi
+ADMIN_PASSWORD=ganti-password-aman-anda
+SESSION_SECRET=ganti-string-acak-minimal-32-karakter
